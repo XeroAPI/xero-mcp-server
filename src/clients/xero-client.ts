@@ -15,6 +15,7 @@ const client_id = process.env.XERO_CLIENT_ID;
 const client_secret = process.env.XERO_CLIENT_SECRET;
 const bearer_token = process.env.XERO_CLIENT_BEARER_TOKEN;
 const grant_type = "client_credentials";
+const AUTH_REQUEST_TIMEOUT_MS = 30_000;
 
 if (!bearer_token && (!client_id || !client_secret)) {
   throw Error("Environment Variables not set - please check your .env file");
@@ -170,6 +171,7 @@ class CustomConnectionsXeroClient extends MCPXeroClient {
           "Content-Type": "application/x-www-form-urlencoded",
           Accept: "application/json",
         },
+        timeout: AUTH_REQUEST_TIMEOUT_MS,
       },
     );
 
@@ -182,6 +184,7 @@ class CustomConnectionsXeroClient extends MCPXeroClient {
           Authorization: `Bearer ${token}`,
           Accept: "application/json",
         },
+        timeout: AUTH_REQUEST_TIMEOUT_MS,
       },
     );
 
